@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "Voting Session API",
+    "description": "Collection for testing Voting Session API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Agendas",
+      "item": [
+        {
+          "name": "Create Agenda",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Company Policy\",\n  \"description\": \"Vote on the new remote work policy\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/agendas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "agendas"]
+            }
+          }
+        },
+        {
+          "name": "Get Agenda",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/v1/agendas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "agendas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get All Agendas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/v1/agendas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "agendas"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Voting Sessions",
+      "item": [
+        {
+          "name": "Open Session (1 minute)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/agendas/1/sessions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "agendas", "1", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Open Session (5 minutes)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"durationMinutes\": 5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/agendas/1/sessions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "agendas", "1", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Get Session",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/v1/agendas/1/sessions/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "agendas", "1", "sessions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Voting Result",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/v1/agendas/1/sessions/1/result",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "agendas", "1", "sessions", "1", "result"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Votes",
+      "item": [
+        {
+          "name": "Vote YES",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"associateCpf\": \"12345678901\",\n  \"voteType\": \"YES\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/sessions/1/votes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "sessions", "1", "votes"]
+            }
+          }
+        },
+        {
+          "name": "Vote NO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"associateCpf\": \"98765432109\",\n  \"voteType\": \"NO\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/sessions/1/votes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "sessions", "1", "votes"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["actuator", "health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
